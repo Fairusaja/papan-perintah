@@ -1,21 +1,34 @@
-PAPAN PERINTAH — UI UPDATE
+PAPAN PERINTAH — OPTIONAL UI ADD-ON
 
-Isi paket:
-- style.css : stylesheet redesign baru.
-- script.js : salinan script.js yang diberikan, tidak diubah.
+Files:
+- enhancements.css
+- enhancements.js
 
-Cara menerapkan:
-1. Buat commit/backup terlebih dahulu di GitHub.
-2. Ganti file style.css di repository dengan style.css dari paket ini.
-3. Biarkan script.js dan index.html tetap seperti semula.
-4. Commit perubahan, lalu buka website dan lakukan hard refresh.
+This is an optional add-on layer. It does not replace style.css or script.js.
+It adds:
+1. Thin scroll progress indicator.
+2. Active navigation state synchronized with the URL hash.
+3. Very subtle ambient background parallax on mouse/trackpad.
+4. Keyboard shortcuts:
+   - "/" focuses the search field.
+   - Alt+1 = first navigation link (Home)
+   - Alt+2 = second navigation link (Papan)
+   - Alt+3 = third navigation link (Control)
+   - Alt+4 = fourth navigation link (About)
+5. Small entrance transition when the existing tool panel opens.
 
-Catatan:
-Redesign ini mengubah CSS saja untuk menghindari perubahan pada perhitungan,
-penyimpanan, pencarian, favorit, riwayat, tabel periodik, dan interaksi JavaScript.
+INSTALL:
+1. Upload enhancements.css and enhancements.js to the same folder as style.css and script.js.
+2. In index.html, add this AFTER the existing style.css link:
+   <link rel="stylesheet" href="enhancements.css">
+3. Add this AFTER the existing script.js tag:
+   <script src="enhancements.js"></script>
+4. Commit and deploy.
+5. Test Home, Papan, Control, About, search, and opening several tools.
 
-Validasi yang dilakukan:
-- CSS diperiksa dengan parser; tidak ditemukan kesalahan sintaks.
-- script.js diperiksa dengan node --check; tidak ditemukan kesalahan sintaks.
-- Preview browser otomatis di lingkungan kerja tidak berhasil dijalankan, jadi
-  tampilan akhir tetap perlu diperiksa di browser perangkat setelah diterapkan.
+IMPORTANT:
+- Do not delete or replace existing files.
+- The add-on is safe to disable: remove the two include lines from index.html.
+- It respects prefers-reduced-motion and does not enable mouse effects on touch devices.
+- It uses existing IDs and does not change calculation logic or saved data.
+- If your live navigation order differs, adjust the Alt+1..4 mapping in enhancements.js.
