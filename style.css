@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
 /* ===== 1. TAMPILAN ===== */
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }              /* gulir mulus */
@@ -83,3 +85,99 @@ nav a.aktif{background:#7C6CF2;color:#fff}
 nav a.aktif{background:var(--aksen,#7C6CF2)}
 #layar{border-color:var(--aksen,#7C6CF2)}
 button:hover{box-shadow:0 8px 0 #0007,0 0 var(--glow,24px) var(--w,#fff)}
+
+/* ===== V3: Futuristic Scientific Experience ===== */
+
+:root{--bg:#0B1020;--card:#151C34;--garis:#ffffff17}
+body.terang{--garis:#0000001a}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:radial-gradient(90% 50% at 10% 0,#7c6cf240,transparent),radial-gradient(80% 45% at 100% 30%,#38bdf826,transparent),var(--bg);background-attachment:fixed;padding-bottom:96px}
+button,input,select,textarea{font-family:inherit}
+nav{position:fixed;inset:auto 12px 12px;top:auto;max-width:520px;margin:auto;border-radius:22px;border:1px solid var(--garis);z-index:5;padding:8px}
+header{min-height:100svh;padding-bottom:110px;align-content:center}
+h1{font:700 clamp(2.8rem,15vw,5.6rem)/.95 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:-.03em}
+header p{max-width:30ch;margin:auto;opacity:.85}
+#jam{bottom:100px}
+#mulai{background:linear-gradient(100deg,#7C6CF2,#38BDF8);color:#fff;padding:16px 28px;border-radius:99px;box-shadow:0 8px 30px #7c6cf266}
+.atom{width:200px;height:200px;margin:auto;position:relative}
+.atom::after{content:"";position:absolute;inset:80px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7C6CF2 55%,#38BDF8);box-shadow:0 0 50px #7C6CF2}
+.atom span{position:absolute;inset:62px 0;border:1px solid #38bdf866;border-radius:50%;transform:rotate(var(--r))}
+.atom span::after{content:"";position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#38BDF8;box-shadow:0 0 12px #38BDF8;offset-path:ellipse(50% 50%);animation:elektron 4s linear infinite;animation-delay:var(--d)}
+@keyframes elektron{to{offset-distance:100%}}
+.debu{position:absolute;width:3px;height:3px;border-radius:50%;background:#b9a1ff;animation:melayang 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes melayang{to{transform:translate(30px,-60px);opacity:.1}}
+main{max-width:760px}
+#perintah>.kotak{background:none;padding:0}
+#cari{width:100%;margin:0;padding:15px 18px;border-radius:18px;border:1px solid #7C6CF2;background:var(--card);color:var(--teks);font-size:1.05rem}
+#kat,#aturFav{display:none}
+.chip,#strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.chip button,#strip button,#perintah>.kotak>button{flex:none;background:var(--card);color:var(--teks);border:1px solid var(--garis);border-radius:99px;box-shadow:none;padding:8px 14px;font-size:.85rem}
+.chip button.aktif{background:var(--aksen,#7C6CF2);color:#fff}
+.kisi{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.kisi button.kartu{display:grid;gap:6px;justify-items:start;align-content:start;text-align:left;padding:14px;border:1px solid var(--garis);border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--w) 16%,var(--card)),var(--card) 65%);box-shadow:0 6px 18px #0004}
+.kartu i{font-style:normal;font-size:1.3rem;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--w);background:color-mix(in srgb,var(--w) 18%,transparent)}
+.kartu small{font-weight:400;opacity:.7;line-height:1.3}
+.bintang{position:absolute;top:6px;right:8px;padding:8px;color:#FBBF24}
+#layar{inset:64px 0 0;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--bg);color:var(--teks);text-align:left;padding:18px max(18px,calc(50% - 280px)) 40px;z-index:6;animation:naik .3s}
+#layar .tutup{display:none}
+#layar input:not([type=checkbox]):not([type=range]):not([type=color]),#layar textarea,#layar select{width:100%;margin:6px 0;padding:13px;border-radius:14px;border:1px solid var(--garis);background:var(--card);color:var(--teks)}
+#layar #hasil:not(:empty),#layar .besar{background:var(--card);border-left:4px solid var(--aksen,#7C6CF2);border-radius:14px;padding:14px;margin:10px 0}
+#layar [data-o]{margin:4px;min-width:44%}
+#layar [data-o] b,#layar [data-o] small{display:block}
+#kepala{position:fixed;inset:0 0 auto;height:64px;display:flex;gap:10px;align-items:center;padding:0 12px;background:var(--card);z-index:7}
+#kepala div{flex:1;min-width:0;line-height:1.2}
+#kepala small{display:block;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kepala button{padding:8px 12px;box-shadow:none}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#34D399;color:#0B1020;padding:10px 18px;border-radius:99px;z-index:10;animation:naik .25s}
+@keyframes naik{from{opacity:0;translate:0 16px}}
+#tabel{grid-template-columns:repeat(18,58px)}
+#tabel button{min-width:0;overflow:hidden}
+#tabel em{display:block;font:400 .52rem sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabel button.redup{opacity:.18}
+#tabel button.sorot{box-shadow:0 0 18px 4px var(--w)}
+#cariUnsur{width:100%;padding:12px;border-radius:14px;border:1px solid var(--garis);background:var(--card);color:var(--teks)}
+.kotak{border:1px solid var(--garis)}
+.kotak h3{color:#38BDF8;font-size:1rem}
+.tanpa-gerak .atom span::after,.tanpa-gerak .debu,.tanpa-gerak header i,.tanpa-gerak h1,.tanpa-gerak #layar{animation:none}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#perintah>.kotak{border:0}#perintah>.kotak>button{justify-self:start}
+
+/* ===== V4: Modern Scientific Dashboard ===== */
+:root{--bg:#0B1120;--card:#1E293B;--teks:#F8FAFC;--redup:#94A3B8;--garis:#94a3b826;--r:16px}
+body.terang{--redup:#475569}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(80% 40% at 50% 0,#7c6cf22e,transparent),var(--bg)}
+h1,h2,h3,#kepala b{font-family:Fredoka,sans-serif}
+h1{text-transform:none;letter-spacing:0;font:600 clamp(2.4rem,11vw,4rem)/1 Fredoka,sans-serif;background:none;color:var(--teks);animation:none}
+header{min-height:0;display:block;padding:24px 16px;max-width:760px;margin:auto}
+header>i,header .debu{display:none}
+header .atom{width:130px;height:130px}
+header .atom span{inset:40px 0}
+header .atom::after{inset:52px}
+header p,.redup-teks,.kartu small{color:var(--redup);opacity:1}
+#jam{position:static;text-align:center;margin-top:20px;color:#38BDF8}
+#mulai{background:#7C6CF2;box-shadow:0 6px 20px #7c6cf24d;margin-top:14px}
+#cari,#cariHome{width:100%;margin:14px 0 0;padding:14px 14px 14px 44px;border-radius:var(--r);border:1px solid var(--garis);color:var(--teks);font-size:1rem;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 16px center no-repeat}
+#beranda{text-align:left}
+#beranda h3{font-size:1rem;margin:18px 0 8px}
+.ringkas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.ringkas button,.pil button{background:var(--card);color:var(--teks);border:1px solid var(--garis);border-radius:var(--r);box-shadow:none;text-align:left}
+.pil{display:flex;flex-wrap:wrap;gap:8px}
+.pil button{border-radius:99px;border-color:var(--w);padding:8px 14px}
+.kisi button.kartu{border-radius:var(--r);background:var(--card);border-top:3px solid var(--w);min-height:150px;overflow-wrap:anywhere}
+.kartu u{text-decoration:none;font-size:.72rem;color:var(--w);align-self:end}
+.kotak{border-radius:var(--r)}
+#layar label{display:block;font-size:.85rem;color:var(--redup);margin-top:6px}
+#layar .js,#layar label:has(input[type=checkbox]){display:inline}
+.sakelar{display:flex;justify-content:space-between;align-items:center;text-align:left}
+.sakelar::after{content:"";flex:none;width:44px;height:24px;border-radius:99px;background:radial-gradient(circle at 12px 50%,#fff 9px,#64748B 10px)}
+.sakelar[aria-pressed=true]::after{background:radial-gradient(circle at 32px 50%,#fff 9px,#7C6CF2 10px)}
+.kotak button{border:1px solid var(--garis);background:var(--bg);color:var(--teks);box-shadow:none}
+:focus-visible{outline:3px solid #38BDF8;outline-offset:2px}
+nav{inset:auto 12px calc(10px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){
+  body{padding:80px 0 24px}
+  nav{inset:12px 12px auto}
+  nav br{display:none}
+  main{max-width:1040px}
+  .kisi{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+.ringkas p{grid-column:1/-1;margin:0}
