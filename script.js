@@ -71,7 +71,7 @@ const bulat = x => +x.toFixed(6);
 const deret = s => s.split(/\s+/).map(N);
 // form(judul, daftar kolom, rumus): hasil dihitung otomatis saat diketik
 function form(judul, kolom, rumus) {
-  tampil(`<p>${judul}</p>` + kolom.map(k => `<input data-k type="${k.startsWith('tanggal') ? 'date' : k.startsWith('jam ') ? 'time' : 'text'}" placeholder="${k}" aria-label="${k}">`).join('') + '<div id="hasil"></div>');
+  tampil(`<p>${judul}</p>` + kolom.map(k => `<label>${k}<input data-k type="${k.startsWith('tanggal') ? 'date' : k.startsWith('jam ') ? 'time' : 'text'}" placeholder="${k}" aria-label="${k}"></label>`).join('') + '<div id="hasil"></div>');
   $('layar').oninput = () => {
     const v = [...document.querySelectorAll('[data-k]')].map(i => i.value.trim());
     if (v.includes('')) return $('hasil').textContent = '';
@@ -618,3 +618,179 @@ function gaya() {
 $('reset').addEventListener('click', gaya);
 $('hapusData').onclick = () => { if (confirm('Hapus catatan, to-do, favorit, riwayat, dan pengaturan?')) { try { ['catatan','pp-todo','pp-fav','pp-baru','pp-atur'].forEach(k => localStorage.removeItem(k)); } catch {} location.reload(); } };
 gaya();
+
+/* ===== V3: tampilan baru (fungsi lama tetap dipakai) ===== */
+// "ikon deskripsi" sesuai urutan tool di tiap kategori
+const info = {
+  Matematika: 'ƒ Hitung rumus ilmiah|x² Akar ax²+bx+c|⊞ Cari x dan y|▦ Determinan & invers|∂ Turunan di satu titik|∫ Integral tentu|σ Rata-rata & median|÷ Faktor dua bilangan|∏ Uraikan bilangan|C Kombinasi & permutasi|◺ Sisi miring|◯ Keliling, luas, volume|01 Biner sampai heksa|½ Operasi pecahan|√ Akar pangkat n|xⁿ Perpangkatan|P Prima atau bukan|! Hitung n!|= Selesaikan ax+b=c|▭ Luas & keliling|⬢ Volume & permukaan|Ⅻ Angka Romawi',
+  Sains: '➟ Jarak per waktu|↔ Kecepatan × waktu|⏱ Lama perjalanan|F Massa × percepatan|W Gaya × jarak|P Usaha per waktu|⚡ Energi gerak|⤒ Energi ketinggian|ρ Massa per volume|⇩ Gaya per luas|🔌 Tegangan × arus|∿ Panjang gelombang|🔍 Jarak bayangan|Ω Tegangan, arus, hambatan',
+  Kimia: '📖 Kenali senyawa|⚛ Data tiap unsur|⚖ Hitung Mr|n Mol dan partikel|🧪 Konsentrasi larutan|⇌ Setarakan atom',
+  Konversi: '📏 Meter, mil, inci|⚖ Kg, pon, ons|▧ Hektar, m², acre|🧴 Liter dan galon|➟ km/jam, knot|💾 Byte sampai TiB|⚡ Joule, kalori, kWh|∠ Derajat, radian|⇩ Bar, atm, psi|🌡 Celsius, Kelvin',
+  Alat: '🧮 Tambah, kurang, kali, bagi|📝 Simpan tulisan',
+  Lainnya: '% Harga setelah diskon|💳 Angsuran per bulan|🎂 Hitung usia|🔤 Kata & karakter',
+  Waktu: '🕒 Waktu sekarang|📅 Tanggal hari ini|⏱ Ukur durasi|🎆 Sisa hari|⏲ Hitung mundur|↔ Jarak dua tanggal|➕ Tanggal + hari|📆 Hari apa?|⌛ Jarak dua jam|🌍 Waktu berbagai kota',
+  Acak: '🎲 Dadu enam sisi|🪙 Angka atau gambar|# 1 sampai 100|🔑 Sandi kuat|↕ Pilih batas sendiri|🎯 Bantu memutuskan|👥 Bagi kelompok|🆔 ID unik|🎨 Kode warna|❓ Jawaban cepat',
+  Seru: '💪 Kalimat penyemangat|🎉 Hujan confetti',
+  Produktivitas: '✓ Daftar tugas|🔢 Statistik teks|Aa Ubah huruf & spasi|📈 Persentase target',
+  Developer: '{} Rapikan & validasi|64 Encode & decode|🔗 Encode alamat web|&; Karakter HTML|🖥 Lihat hasil HTML|M↓ Lihat Markdown|🎨 HEX dan RGB|🌈 Inspirasi warna|✨ Gradasi & bayangan|⌚ Unix ke tanggal',
+  Belajar: '➗ Latihan perkalian|🔬 Uji sains|🌏 Pengetahuan umum|🃏 Hafalan cepat|🧠 Ingat enam angka|⚡ Ukur refleks|💡 Hal menarik'
+};
+const warnaKat = { Matematika:'#9D8CFF', Sains:'#38BDF8', Kimia:'#34D399', Konversi:'#FBBF24', Alat:'#F472B6', Waktu:'#60A5FA', Acak:'#FB923C', Produktivitas:'#2DD4BF', Developer:'#A3E635', Belajar:'#F87171' };
+function toast(pesan) {
+  $('toast')?.remove();
+  const t = document.createElement('div'); t.id = 'toast'; t.textContent = pesan; t.setAttribute('role', 'status');
+  document.body.append(t); setTimeout(() => t.remove(), 1600);
+}
+
+/* Home */
+const gambarAtom = '<div class="atom" aria-hidden="true"><span style="--r:0deg;--d:0s"></span><span style="--r:60deg;--d:-1.3s"></span><span style="--r:120deg;--d:-2.6s"></span></div>';
+$('home').insertAdjacentHTML('afterbegin', gambarAtom + Array.from({ length: 22 }, () => `<span class="debu" style="left:${acak(0,98)}%;top:${acak(0,98)}%;animation-delay:-${acak(0,9)}s"></span>`).join(''));
+
+/* Kartu tool */
+const sek = n => [...document.querySelectorAll('#perintah section')].find(s => s.querySelector('h2').textContent.startsWith(n));
+tombol.forEach(t => {
+  const [ikon, ...d] = info[t.g].split('|')[daftar[t.g].findIndex(x => x[0] === t.n)].split(' ');
+  t.ikon = ikon; t.desk = d.join(' ');
+  const g = t.g === 'Lainnya' ? 'Alat' : t.g === 'Seru' ? 'Belajar' : t.g;   // gabung kategori kembar
+  if (g !== t.g) { t.g = g; t.sec = sek(g); t.sec.querySelector('.kisi').append(t.b); }
+  t.b.className = 'kartu'; t.b.style.setProperty('--w', warnaKat[g]);
+  t.b.innerHTML = `<i>${t.ikon}</i><b>${t.n}</b><small>${t.desk}</small><span class="bintang">☆</span>`;
+  const buka = t.b.onclick;
+  t.b.onclick = e => {
+    if (e?.target.classList.contains('bintang')) {
+      favorit = favorit.includes(t.n) ? favorit.filter(x => x !== t.n) : [...favorit, t.n];
+      simpan('pp-fav', favorit); saring(); return toast(favorit.includes(t.n) ? 'Ditambahkan ke favorit' : 'Dihapus dari favorit');
+    }
+    aktif = t; buka(); saring(); kepala();
+    if (t.n === 'Ensiklopedia') document.querySelectorAll('[data-o]').forEach(b => { const x = ensiklopedia[b.dataset.o]; if (x) b.innerHTML = `<b>${b.dataset.o}</b><small>${x[0]}</small>`; });
+  };
+});
+['Lainnya','Seru'].forEach(n => sek(n)?.remove());
+
+/* Judul, chip kategori, favorit & terakhir */
+$('perintah').insertAdjacentHTML('afterbegin', `<h2>Tools Library</h2><p>${tombol.length} alat untuk menghitung, belajar, dan berkarya.</p>`);
+const chip = document.createElement('div'); chip.className = 'chip';
+chip.innerHTML = [['','Semua'],['fav','★ Favorit'],['baru','Terakhir'], ...Object.keys(warnaKat).map(k => [k, k])].map(([v, n]) => `<button data-chip="${v}" class="${v ? '' : 'aktif'}">${n}</button>`).join('');
+const strip = document.createElement('div'); strip.id = 'strip';
+$('cari').after(chip, strip);
+chip.onclick = e => { const b = e.target.closest('button'); if (!b) return; chip.querySelectorAll('button').forEach(x => x.classList.toggle('aktif', x === b)); $('kat').value = b.dataset.chip; saring(); };
+saring = function () {
+  const q = $('cari').value.toLowerCase(), k = $('kat').value;
+  let ada = 0;
+  tombol.forEach(t => {
+    const cocok = `${t.n} ${t.g} ${t.desk}`.toLowerCase().includes(q) && (!k || (k === 'fav' ? favorit.includes(t.n) : k === 'baru' ? terakhir.includes(t.n) : t.g === k));
+    t.b.hidden = !cocok; ada += cocok;
+    t.b.querySelector('.bintang').textContent = favorit.includes(t.n) ? '★' : '☆';
+  });
+  document.querySelectorAll('#perintah section').forEach(s => s.hidden = !tombol.some(t => t.sec === s && !t.b.hidden));
+  $('kosongCari').hidden = ada > 0;
+  strip.innerHTML = '';
+  [...new Set([...favorit, ...terakhir])].slice(0, 8).forEach(n => {
+    const t = tombol.find(x => x.n === n); if (!t) return;
+    const b = document.createElement('button'); b.textContent = `${favorit.includes(n) ? '★' : '↺'} ${n}`; b.onclick = () => t.b.click(); strip.append(b);
+  });
+};
+$('cari').oninput = saring; saring();
+
+/* Kepala halaman tool */
+let aktif = null;
+document.body.insertAdjacentHTML('beforeend', '<div id="kepala" hidden><button id="kembali">← Kembali</button><div><b id="judulTool"></b><small id="deskTool"></small></div><button id="salin">Salin</button></div>');
+function kepala() {
+  $('kepala').hidden = $('layar').hidden;
+  $('judulTool').textContent = aktif ? `${aktif.ikon} ${aktif.n}` : 'Kimia';
+  $('deskTool').textContent = aktif ? aktif.desk : 'Laboratorium digital';
+}
+new MutationObserver(() => $('kepala').hidden = $('layar').hidden).observe($('layar'), { attributes: true, attributeFilter: ['hidden'] });
+document.addEventListener('click', e => { if (e.target.closest('#tabel button, #campur')) { aktif = null; setTimeout(kepala); } }, true);
+$('kembali').onclick = () => { clearInterval(ulang); $('layar').hidden = true; };
+$('salin').onclick = async () => {
+  const teks = $('keluar')?.value || $('hasil')?.textContent || $('layar').querySelector('.besar')?.textContent;
+  if (!teks) return toast('Belum ada hasil');
+  try { await navigator.clipboard.writeText(teks); toast('Hasil disalin'); } catch { toast('Gagal menyalin'); }
+};
+$('layar').addEventListener('focusin', e => setTimeout(() => e.target.scrollIntoView({ block: 'center' }), 300));
+
+/* Tabel periodik */
+const golongan = (z, b, k) => [3,11,19,37,55,87].includes(z) ? ['Logam alkali','#F87171'] : [4,12,20,38,56,88].includes(z) ? ['Alkali tanah','#FB923C'] : b === 9 ? ['Lantanida','#F472B6'] : b === 10 ? ['Aktinida','#E879F9'] : k === 18 ? ['Gas mulia','#A78BFA'] : [9,17,35,53,85,117].includes(z) ? ['Halogen','#22D3EE'] : [1,6,7,8,15,16,34].includes(z) ? ['Nonlogam','#4ADE80'] : [5,14,32,33,51,52].includes(z) ? ['Metaloid','#A3E635'] : k >= 3 && k <= 12 ? ['Logam transisi','#FBBF24'] : ['Logam pascatransisi','#93C5FD'];
+const sel = [...document.querySelectorAll('#tabel button')];
+sel.forEach((b, i) => {
+  const [r, k] = posisi(i + 1), [kat, w] = golongan(i + 1, r, k), pilihUnsur = b.onclick;
+  b.style.setProperty('--w', w);
+  b.insertAdjacentHTML('beforeend', `<em>${nama[i]}</em>`);
+  b.onclick = () => {
+    pilihUnsur(); sel.forEach(x => x.classList.toggle('sorot', x === b));
+    $('layar').insertAdjacentHTML('beforeend', `<p>Kategori: ${kat}<br>Periode: ${r > 8 ? r - 3 : r}<br>Golongan: ${r > 8 ? 'deret f' : k}<br>Nomor atom: ${i + 1}<br>Massa atom relatif: ${massa[i]}</p><p>1 atom ${simbol[i]} masuk ke tabung simulasi.</p>`);
+  };
+});
+$('tabel').parentElement.insertAdjacentHTML('beforebegin', '<input id="cariUnsur" type="search" placeholder="Cari nama, simbol, atau nomor atom">');
+$('cariUnsur').oninput = () => {
+  const q = $('cariUnsur').value.trim().toLowerCase();
+  let pertama;
+  sel.forEach((b, i) => {
+    const cocok = !q || (/^\d+$/.test(q) ? String(i+1) === q : nama[i].toLowerCase().includes(q) || simbol[i].toLowerCase() === q);
+    b.classList.toggle('redup', !cocok); if (q && cocok) pertama ||= b;
+  });
+  pertama?.scrollIntoView({ block: 'nearest', inline: 'center' });
+};
+
+/* Control Center & About */
+const kelompok = { Appearance: ['tema','aksen','glow','ukuran'], Animation: ['anim','intro'], Sound: ['suara','vol'], General: ['reset','hapusData'] };
+const lama = [...$('atur').querySelectorAll('.kotak')];
+for (const [judul, ids] of Object.entries(kelompok)) {
+  const k = document.createElement('div'); k.className = 'kotak'; k.innerHTML = `<h3>${judul}</h3>`;
+  ids.forEach(id => k.append($(id).closest('label') || $(id))); $('atur').append(k);
+}
+lama.forEach(k => k.remove());
+['aksen','glow','ukuran'].forEach(id => $(id).oninput = $(id).onchange);
+$('atur').addEventListener('change', () => toast('Pengaturan disimpan'));
+$('tentang').querySelector('h2').insertAdjacentHTML('afterend', gambarAtom);
+const sinkron = () => document.body.classList.toggle('tanpa-gerak', !atur.animasi);
+$('atur').addEventListener('click', () => setTimeout(sinkron));
+sinkron();
+addEventListener('hashchange', () => {
+  const h = peta[location.hash.slice(1)];
+  if (h && bolehGerak()) h.forEach(id => $(id).animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], 350));
+});
+
+/* ===== V4: Home dashboard, pintasan, dan penyempurnaan ===== */
+const teksHome = $('home').querySelectorAll('p');
+teksHome[0].textContent = 'Satu tempat untuk berbagai alat digital, sains, matematika, dan produktivitas.';
+teksHome[1].textContent = `${tombol.length} tools tersedia`;
+$('mulai').parentElement.insertAdjacentHTML('afterend', '<div id="beranda"><input id="cariHome" type="search" placeholder="Cari tool, misalnya konversi (Ctrl+K)" aria-label="Cari tool"><div class="ringkas" id="saran"></div><h3>Kategori</h3><div class="pil" id="pilKat"></div><h3>★ Favorit</h3><div class="ringkas" id="favHome"></div><h3>Terakhir dipakai</h3><div class="ringkas" id="baruHome"></div></div>');
+function daftarCepat(wadah, nama, kosong) {
+  wadah.innerHTML = '';
+  nama.map(n => tombol.find(t => t.n === n)).filter(Boolean).forEach(t => {
+    const b = document.createElement('button'); b.textContent = `${t.ikon} ${t.n}`; b.onclick = () => t.b.click(); wadah.append(b);
+  });
+  if (!wadah.children.length && kosong) wadah.innerHTML = `<p class="redup-teks">${kosong}</p>`;
+}
+function beranda() {
+  daftarCepat($('favHome'), favorit, 'Belum ada favorit. Ketuk ☆ pada kartu tool.');
+  daftarCepat($('baruHome'), terakhir, 'Belum ada riwayat. Coba Kalkulator atau Stopwatch lewat pencarian.');
+}
+$('cariHome').oninput = () => {
+  const q = $('cariHome').value.trim().toLowerCase();
+  const hasil = q ? tombol.filter(t => `${t.n} ${t.g} ${t.desk}`.toLowerCase().includes(q)).slice(0, 6).map(t => t.n) : [];
+  daftarCepat($('saran'), hasil, q && 'Tool tidak ditemukan.');
+};
+Object.entries(warnaKat).forEach(([k, w]) => {
+  const b = document.createElement('button'); b.textContent = k; b.style.setProperty('--w', w);
+  b.onclick = () => { location.hash = 'papan'; setTimeout(() => document.querySelector(`[data-chip="${k}"]`).click(), 50); };
+  $('pilKat').append(b);
+});
+tombol.forEach(t => t.b.insertAdjacentHTML('beforeend', `<u>${t.g}</u>`));
+const saringLama = saring;
+saring = () => { saringLama(); beranda(); };
+$('cari').oninput = saring;
+$('kosongCari').textContent = 'Tidak ada tool di sini. Coba kata lain, atau pilih Semua.';
+const hapusLama = $('hapusRiwayat').onclick;
+$('hapusRiwayat').onclick = () => { if (confirm('Hapus riwayat penggunaan?')) { hapusLama(); toast('Riwayat dihapus'); } };
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('layar').hidden = true; location.hash = 'papan'; setTimeout(() => $('cari').focus(), 60); }
+  if (e.key === 'Escape' && !$('layar').hidden) $('kembali').click();
+});
+const tandai = () => [['anim', atur.animasi], ['suara', atur.suara], ['tema', !atur.terang]].forEach(([id, on]) => { $(id).classList.add('sakelar'); $(id).setAttribute('aria-pressed', on); });
+$('atur').addEventListener('click', () => setTimeout(tandai));
+$('tema').textContent = 'Mode gelap';
+tandai(); beranda();
+$('tentang').querySelector('.kotak').innerHTML = `<b>PAPAN PERINTAH</b><p>Pusat alat digital untuk menghitung, belajar sains, dan produktivitas.</p><p>Tujuan: menyatukan tools yang berguna dalam satu tempat.</p><p>Kategori: ${Object.keys(warnaKat).join(', ')}.</p><p>Teknologi: HTML, CSS, JavaScript, GitHub Pages.</p><p>Versi 4.0<br>Creator: Fairus (Ahmad Fairus Syammari)</p>`;
