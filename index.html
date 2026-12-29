@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papan Perintah</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="buka"><div>⚛️</div><h2>Papan Perintah</h2></div>
+<nav><a href="#home">⌂<br>Home</a><a href="#papan">▦<br>Papan</a><a href="#atur">⚙<br>Control</a><a href="#tentang">ⓘ<br>About</a></nav>
+<header id="home">
+  <h1>Papan Perintah</h1>
+  <p><b>Explore knowledge. Calculate everything. Discover science.</b></p><p>Pusat perhitungan, informasi, eksplorasi sains, dan tools digital.</p>
+  <i style="left:8%;top:12%">π</i><i style="right:10%;top:18%;animation-delay:-2s">∑</i><i style="left:14%;bottom:12%;animation-delay:-3s">√</i><i style="right:14%;bottom:16%;animation-delay:-1s">⚛</i>
+  <div><button id="mulai" style="--w:#FBBF24">Mau mulai sekarang?</button></div><div id="jam"></div>
+</header>
+<main id="perintah"></main>
+<main id="kimia"><section>
+<h2>Tabel periodik</h2><p><button id="ulangAnim">Replay Animation</button> <button id="lewati">Skip Animation</button></p>
+<p>Ketuk unsur untuk memasukkan 1 atom (ketuk H dua kali lalu O sekali), kemudian Campur. Geser tabel ke samping.</p>
+<div class="gulir"><div id="tabel"></div></div>
+<p id="isi">Tabung masih kosong.</p>
+<button id="campur" style="--w:#3ddc97">Campur</button> <button id="kosong">Kosongkan</button>
+</section></main>
+<div class="halaman" id="atur" hidden><h2>Control Center</h2>
+<div class="kotak"><button id="tema">Dark / Light Mode</button><button id="anim"></button><button id="suara">Suara: nyala</button>
+<label>Volume <input id="vol" type="range" min="0" max="1" step="0.1"></label>
+<button id="intro">Replay intro</button><button id="reset">Reset pengaturan</button></div></div>
+<div class="halaman" id="tentang" hidden><h2>About</h2><div class="kotak">
+<b>PAPAN PERINTAH</b><p>Aplikasi web multifungsi untuk menghitung, belajar sains, dan produktivitas.</p>
+<p>Tujuan: menyatukan tools yang berguna dalam satu tempat.</p>
+<p>Kategori: Matematika, Sains, Kimia, Konversi, Alat, Waktu, Acak, Seru, Lainnya, Waktu, Acak, Produktivitas, Developer, Belajar.</p>
+<p>Versi 3.0<br>Pengembang: Ahmad Fairus Syammari</p></div></div>
+<div id="layar" aria-live="polite" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
