@@ -1,0 +1,101 @@
+/* Papan Perintah — Optional UI enhancement layer
+   Load AFTER style.css. Safe to remove without affecting app logic. */
+:root {
+  --ppx-progress: #8b7cf6;
+  --ppx-progress-glow: rgba(139,124,246,.45);
+}
+html { scroll-behavior: smooth; }
+body { isolation: isolate; }
+
+/* Ambient scientific atmosphere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(84,111,220,.13), transparent 34%),
+    radial-gradient(ellipse at 84% 28%, rgba(93,67,180,.13), transparent 32%),
+    radial-gradient(ellipse at 54% 92%, rgba(42,158,190,.08), transparent 38%);
+  transform: translate3d(var(--ppx-bg-x, 0), var(--ppx-bg-y, 0), 0);
+  transition: transform .35s ease-out;
+}
+body.terang::before { opacity: .24; }
+
+/* Thin page progress line */
+#ppx-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  z-index: 250;
+  pointer-events: none;
+  background: transparent;
+}
+#ppx-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #38bdf8, var(--ppx-progress), #c4b5fd);
+  box-shadow: 0 0 12px var(--ppx-progress-glow);
+  will-change: transform;
+}
+
+/* Clear active navigation state */
+nav a.ppx-active {
+  color: #fff !important;
+  background: rgba(139,124,246,.17) !important;
+  box-shadow: inset 0 0 0 1px rgba(167,154,255,.24);
+}
+body.terang nav a.ppx-active { color: #342b76 !important; }
+
+/* More intentional focus states */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #a99cff !important;
+  outline-offset: 3px;
+}
+.kisi button.kartu:focus-visible {
+  border-color: #a99cff;
+  box-shadow: 0 0 0 3px rgba(139,124,246,.18), 0 18px 38px #0004;
+}
+
+/* Subtle press feedback */
+button, .kisi button.kartu, .ringkas button {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active {
+  filter: brightness(1.08);
+}
+
+/* Small shortcut hint */
+#ppx-shortcut-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 180;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 9px 13px;
+  border: 1px solid var(--pp-line, #334155);
+  border-radius: 999px;
+  background: rgba(12,20,35,.92);
+  color: #e8edff;
+  box-shadow: 0 12px 32px #0005;
+  font: 500 12px/1.3 Inter, system-ui, sans-serif;
+  transition: opacity .2s, transform .2s;
+}
+#ppx-shortcut-hint.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (hover: none), (pointer: coarse) {
+  body::before { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::before { transition: none; }
+  #ppx-shortcut-hint { transition: none; }
+}
